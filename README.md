@@ -23,8 +23,6 @@ Training automatically selects CUDA when available. Reduce `--batch` to 64 if GP
 
 The first run downloads six compressed files into `multi30k_cache/`. For offline use, pass `--data PATH` pointing to the folder containing `train.de.gz`, `train.en.gz`, `val.de.gz`, `val.en.gz`, `test_2016_flickr.de.gz` and `test_2016_flickr.en.gz`. A single sentence only needs the saved checkpoint.
 
-## Code map
-
 | File | Main responsibilities |
 |---|---|
 | `data/multi30k.py` | Read parallel text, tokenize, build a vocabulary, group by length and pad |
