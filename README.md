@@ -50,10 +50,6 @@ The tokenizer lowercases spaCy tokens and retains pairs with at most 100 content
 
 For 100 epochs and 256 pairs per batch there are 11,400 optimizer updates. The default 4,000-step warmup leaves time for decay. To use the original notebook's schedule, pass `--warmup 128000`. That setting keeps the full run in warmup.
 
-## Verification and attribution
+## References
 
 The encoder and decoder follow [Vaswani et al., Attention Is All You Need](https://arxiv.org/abs/1706.03762) and the [PyTorch implementation by Victor Huang](https://github.com/jadore801120/attention-is-all-you-need-pytorch/tree/132907dd272e2cc92e3c10e6c4e783a87ff8893d). This adaptation retains the reference model's state-dictionary names for the default configuration. Its data loader, loss calculation, checkpoint format and decoder search differ.
-
-With identical weights and dropout disabled, the reference and local models produced identical logits on a two-example padded test batch at both 32 and 512 model dimensions. The maximum absolute parameter-gradient difference was 1.2e-7 across those checks. Padding, causal masking and the last-step projection were also tested. These checks cover implementation behavior. They do not establish benchmark-level translation performance.
-
-A separate memorization test used the first four training pairs, a vocabulary built on those pairs with minimum frequency one, a two-layer model of width 64, four heads, no dropout, no smoothing and 150 Adam updates at 0.004. At seed 42 the loss per token fell from 4.3242 to 0.1015. Beam search recovered all four training targets. This verifies the training and decoding paths on familiar examples. The short pipeline check on five unseen captions returned punctuation only and scored 0 BLEU. A full training run is required before reporting translation quality.
