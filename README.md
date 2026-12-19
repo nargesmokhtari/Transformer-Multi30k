@@ -2,8 +2,6 @@
 
 A compact PyTorch implementation of an encoder–decoder Transformer on [Multi30k](https://github.com/multi30k/dataset). The model reads German captions and generates English text. It uses no images, pretrained weights or downloaded spaCy language models.
 
-## Quick start
-
 From the directory containing `train.py`, use Python 3.10+ and a build of PyTorch 2.4+ suitable for your hardware. If PyTorch is already installed in Kaggle, keep that build.
 
 ```bash
